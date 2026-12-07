@@ -11,6 +11,7 @@ import {
   type StoreFormState,
 } from '@/modules/stores/actions';
 import { SUPPORTED_CURRENCIES } from '@/modules/catalog/money';
+import { fromMinorUnits } from '@/modules/catalog/money';
 
 function ErrorList({ errors }: { errors?: string[] }) {
   if (!errors?.length) return null;
@@ -271,6 +272,29 @@ export function StoreSettingsForm({
           />
           <ErrorList errors={state?.errors?.colorAccent} />
         </div>
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <label htmlFor="settings-shipping" className="text-sm font-medium">
+          Flat shipping rate ({store.currency})
+        </label>
+        <input
+          id="settings-shipping"
+          name="shippingAmount"
+          type="text"
+          inputMode="decimal"
+          defaultValue={fromMinorUnits(
+            settings?.shippingAmount ?? 0,
+            store.currency,
+          )}
+          placeholder="0.00"
+          className="w-32 rounded-md border border-gray-300 px-3 py-2 text-sm"
+        />
+        <p className="text-xs text-gray-500">
+          Applied to orders with physical items; 0 means free shipping (ADR
+          0012).
+        </p>
+        <ErrorList errors={state?.errors?.shippingAmount} />
       </div>
 
       {state?.message && (

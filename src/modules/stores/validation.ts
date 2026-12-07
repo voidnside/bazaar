@@ -60,7 +60,19 @@ export const updateStoreSchema = z.object({
     .or(z.literal('')),
   colorPrimary: hexColor,
   colorAccent: hexColor,
+  // Decimal amount in the store currency; converted to minor units in the
+  // action (ADR 0012: one flat or free rate per store).
+  shippingAmount: z
+    .string()
+    .trim()
+    .regex(/^\d+(\.\d+)?$/, 'Enter a valid amount like 4.99'),
 });
 
 export type CreateStoreInput = z.infer<typeof createStoreSchema>;
-export type UpdateStoreInput = z.infer<typeof updateStoreSchema>;
+/** Store update input; shipping is passed as integer minor units. */
+export type UpdateStoreInput = Omit<
+  z.infer<typeof updateStoreSchema>,
+  'shippingAmount'
+> & {
+  shippingAmount?: number;
+};

@@ -71,7 +71,7 @@ export async function createStore(ctx: MembershipContext, input: CreateStoreInpu
 export async function updateStore(
   ctx: MembershipContext,
   storeId: string,
-  input: UpdateStoreInput,
+  input: UpdateStoreInput & { shippingAmount?: number },
 ) {
   const existing = await getStore(ctx, storeId);
   if (!existing) throw new NotFoundError('Store not found');
@@ -95,6 +95,9 @@ export async function updateStore(
         logoUrl: input.logoUrl || null,
         colorPrimary: input.colorPrimary,
         colorAccent: input.colorAccent,
+        ...(input.shippingAmount !== undefined
+          ? { shippingAmount: input.shippingAmount }
+          : {}),
         updatedAt: new Date(),
       })
       .onConflictDoUpdate({
@@ -103,6 +106,9 @@ export async function updateStore(
           logoUrl: input.logoUrl || null,
           colorPrimary: input.colorPrimary,
           colorAccent: input.colorAccent,
+          ...(input.shippingAmount !== undefined
+            ? { shippingAmount: input.shippingAmount }
+            : {}),
           updatedAt: new Date(),
         },
       });

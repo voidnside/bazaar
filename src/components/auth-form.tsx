@@ -91,6 +91,13 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
       <p className="text-sm text-gray-600">
         {mode === 'login' ? (
           <>
+            <Link
+              href="/forgot-password"
+              className="text-blue-600 hover:underline"
+            >
+              Forgot password?
+            </Link>
+            <br />
             No account?{' '}
             <Link href="/signup" className="text-blue-600 hover:underline">
               Sign up

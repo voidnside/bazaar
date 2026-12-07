@@ -12,7 +12,11 @@ import {
   listStores,
   updateStore,
 } from '@/modules/stores/service';
-import { createStoreSchema, slugSchema } from '@/modules/stores/validation';
+import {
+  createStoreSchema,
+  slugSchema,
+  updateStoreSchema,
+} from '@/modules/stores/validation';
 import { makeAccount, makeStore, makeUser } from './fixtures';
 
 describe('stores', () => {
@@ -73,6 +77,7 @@ describe('stores', () => {
       logoUrl: 'https://example.com/logo.png',
       colorPrimary: '#123456',
       colorAccent: '#abcdef',
+      shippingAmount: 499, // minor units
     });
 
     expect(updated.name).toBe('Renamed Store');
@@ -82,6 +87,28 @@ describe('stores', () => {
     expect(settings?.logoUrl).toBe('https://example.com/logo.png');
     expect(settings?.colorPrimary).toBe('#123456');
     expect(settings?.colorAccent).toBe('#abcdef');
+    expect(settings?.shippingAmount).toBe(499);
+  });
+
+  it('rejects invalid shipping amounts at the schema level', () => {
+    expect(
+      updateStoreSchema.safeParse({
+        name: 'Store',
+        slug: 'ok-slug',
+        colorPrimary: '#000000',
+        colorAccent: '#000000',
+        shippingAmount: 'free',
+      }).success,
+    ).toBe(false);
+    expect(
+      updateStoreSchema.safeParse({
+        name: 'Store',
+        slug: 'ok-slug',
+        colorPrimary: '#000000',
+        colorAccent: '#000000',
+        shippingAmount: '4.99',
+      }).success,
+    ).toBe(true);
   });
 
   it('cannot update a store outside the caller’s account', async () => {

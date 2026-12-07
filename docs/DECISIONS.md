@@ -40,7 +40,7 @@ section for why.
 |---|---|---|
 | P-01 | Next.js App Router, TypeScript, PostgreSQL, Drizzle, and Zod | Resolved — see [ADR 0019](decisions/0019-application-stack.md). |
 | P-02 | Stripe Connect for merchant-owned payment accounts | Resolved — see [ADR 0014](decisions/0014-stripe-express-direct-charges.md). |
-| P-03 | Store-specific custom values in validated JSONB keyed by stable attribute IDs | Proposed; benchmark with a ~10k-product synthetic catalog during Phase 2, while the model is cheap to change. |
+| P-03 | Store-specific custom values in validated JSONB keyed by stable attribute IDs | **Validated** at 10k products: all filter shapes ≤7 ms p95 with no GIN index — see [research/jsonb-benchmark.md](research/jsonb-benchmark.md). Rebenchmark beyond 100k/store. |
 | P-04 | One application deployment with explicit modules | Resolved — see [ADR 0023](decisions/0023-modular-monolith.md). |
 | P-05 | Account creator is the owner in v1; membership records for later staff roles | Resolved — see [ADR 0002](decisions/0002-multiple-stores-per-account.md). |
 

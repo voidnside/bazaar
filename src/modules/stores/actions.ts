@@ -16,6 +16,7 @@ import {
 import { createStore, getStore, updateStore } from './service';
 import { setActiveStoreId } from './active-store';
 import { createStoreSchema, updateStoreSchema } from './validation';
+import { toMinorUnits } from '@/modules/catalog/money';
 
 export type StoreFormState = {
   errors?: {
@@ -25,6 +26,7 @@ export type StoreFormState = {
     colorPrimary?: string[];
     colorAccent?: string[];
     currency?: string[];
+    shippingAmount?: string[];
   };
   message?: string;
   success?: boolean;
@@ -46,6 +48,13 @@ export async function createAccountAction(
   formData: FormData,
 ): Promise<StoreFormState> {
   const session = await requireUser();
+
+  // ADR 0020: merchant accounts require a verified email.
+  if (!session.user.emailVerified) {
+    return {
+      message: 'Verify your email before creating a merchant account.',
+    };
+  }
 
   const name = z
     .string()
@@ -76,6 +85,12 @@ export async function createStoreAction(
   formData: FormData,
 ): Promise<StoreFormState> {
   const ctx = await requireAccountContext();
+
+  // ADR 0020: store creation requires a verified email.
+  const session = await requireUser();
+  if (!session.user.emailVerified) {
+    return { message: 'Verify your email before creating stores.' };
+  }
 
   const parsed = createStoreSchema.safeParse({
     name: formData.get('name'),
@@ -122,11 +137,30 @@ export async function updateStoreAction(
     logoUrl: formData.get('logoUrl') ?? '',
     colorPrimary: formData.get('colorPrimary'),
     colorAccent: formData.get('colorAccent'),
+    shippingAmount: formData.get('shippingAmount') ?? '0',
   });
   if (!parsed.success) return fieldErrors(parsed.error);
 
+  const storeRow = await getStore(ctx, storeId.data);
+  if (!storeRow) return { message: 'Store not found.' };
+
+  const shippingAmount = toMinorUnits(
+    parsed.data.shippingAmount,
+    storeRow.currency,
+  );
+  if (shippingAmount === null) {
+    return {
+      errors: {
+        shippingAmount: [`Enter a valid ${storeRow.currency} amount`],
+      },
+    };
+  }
+
   try {
-    await updateStore(ctx, storeId.data, parsed.data);
+    await updateStore(ctx, storeId.data, {
+      ...parsed.data,
+      shippingAmount,
+    });
   } catch (error) {
     if (error instanceof NotFoundError) return { message: 'Store not found.' };
     if (error instanceof Error && /duplicate|unique/i.test(error.message)) {
