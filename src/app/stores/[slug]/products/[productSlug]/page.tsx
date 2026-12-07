@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { StoreHeader } from '@/components/storefront/chrome';
@@ -63,12 +64,16 @@ export default async function ProductPage({
         <div className="grid gap-8 md:grid-cols-2">
           <div>
             {detail.images.length > 0 ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={`/api/media/${detail.images[0].id}`}
-                alt={detail.product.name}
-                className="w-full rounded-md object-cover"
-              />
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-100">
+                <Image
+                  src={`/api/media/${detail.images[0].id}`}
+                  alt={detail.product.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                  priority
+                />
+              </div>
             ) : (
               <div className="flex h-64 w-full items-center justify-center rounded-md bg-gray-100 text-gray-600">
                 No image
@@ -77,11 +82,12 @@ export default async function ProductPage({
             {detail.images.length > 1 && (
               <div className="mt-2 flex gap-2">
                 {detail.images.slice(1).map((image) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <Image
                     key={image.id}
                     src={`/api/media/${image.id}`}
                     alt=""
+                    width={64}
+                    height={64}
                     className="h-16 w-16 rounded object-cover"
                   />
                 ))}

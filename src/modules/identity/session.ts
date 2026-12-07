@@ -13,7 +13,16 @@ export type Session = NonNullable<Awaited<ReturnType<typeof auth.api.getSession>
 export const getSession = cache(async (): Promise<Session | null> => {
   try {
     return await auth.api.getSession({ headers: await headers() });
-  } catch {
+  } catch (error) {
+    // Next's prerender "hanging promise" for dynamic APIs (headers/cookies)
+    // must propagate to React so the route stays a dynamic hole. Converting
+    // it to null would bake redirect('/login') into the static shell.
+    const message = error instanceof Error ? error.message : '';
+    const digest = (error as { digest?: string })?.digest ?? '';
+    if (/HANGING_PROMISE|During prerendering/.test(message + digest)) {
+      throw error;
+    }
+    console.error('[getSession] failed:', error);
     return null;
   }
 });

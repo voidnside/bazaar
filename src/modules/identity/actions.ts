@@ -1,6 +1,6 @@
 'use server';
 
-import { headers } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import * as z from 'zod';
 import { checkRateLimit } from '@/lib/rate-limit';
@@ -274,16 +274,20 @@ export async function changePasswordAction(
     });
   } catch (error) {
     const detail = messageFromError(error);
-    return {
-      errors: {
-        currentPassword: [
-          /current/i.test(detail)
-            ? 'Current password is incorrect.'
-            : detail,
-        ],
-      },
-    };
+    // New-password policy failures belong to the new field; anything else is
+    // a wrong current password (better-auth says "Invalid password").
+    if (/weak|pwned|breached|least|too short/i.test(detail)) {
+      return { errors: { password: [detail] } };
+    }
+    return { errors: { currentPassword: ['Current password is incorrect.'] } };
   }
 
-  return { success: true, message: 'Password updated.' };
+  // revokeOtherSessions rotates the session; drop the cached session cookie
+  // so the next read uses the fresh token instead of the deleted session.
+  const cookieStore = await cookies();
+  cookieStore.delete('better-auth.session_data');
+
+  // Post/Redirect/Get: a fresh load with the new cookie renders the
+  // confirmation, instead of an in-place re-render racing the rotation.
+  redirect('/dashboard/settings?password=changed');
 }
