@@ -10,9 +10,10 @@ inventory, checkout, and orders.
 
 ## Status
 
-**All five MVP phases implemented.** 101 tests pass across tenancy, catalog,
-publication, media, storefront, cart, checkout, webhooks, fulfillment, and
-entitlements.
+**All five MVP phases implemented.** 106 unit/integration tests plus a
+7-scenario Playwright suite pass across tenancy, catalog, publication, media,
+storefront, cart, checkout, webhooks, fulfillment, entitlements, and auth
+hardening.
 
 - Phase 1 — merchant accounts, stores, active-store switching
 - Phase 2 — configurable catalog, variants, publication states, media
@@ -24,6 +25,19 @@ entitlements.
   email via the dev inbox (`sent_email` table; set `RESEND_API_KEY` for Resend)
 
 Deferred items remain listed in [docs/MVP.md](docs/MVP.md).
+
+## Testing
+
+```bash
+pnpm db:dev        # embedded PostgreSQL (dev on :5433, vitest uses :5434)
+pnpm test          # 106 vitest unit/integration tests
+pnpm build         # required once before E2E
+pnpm test:e2e      # Playwright: auth, catalog/storefront/checkout, fulfillment
+pnpm bench:filters # P-03 JSONB benchmark at 10k products
+```
+
+The E2E suite runs against a fresh `ecom_e2e` database and a production build
+on port 3200 with the dev payment provider.
 
 ## Product direction
 
