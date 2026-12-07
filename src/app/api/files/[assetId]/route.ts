@@ -5,7 +5,7 @@ import { entitlement, order, orderLine } from '@/db/schema';
 import { getSession } from '@/modules/identity/session';
 import { resolveActiveAccount } from '@/modules/merchant-accounts/active-account';
 import { canAccessAsset, getAssetForRead } from '@/modules/media/service';
-import { storage } from '@/modules/media/storage';
+import { getStorage } from '@/modules/media/storage';
 import { NotFoundError } from '@/modules/catalog/errors';
 
 /**
@@ -63,7 +63,7 @@ export async function GET(
       }
     }
 
-    const object = await storage.read(asset.storageKey);
+    const object = await getStorage().read(asset.storageKey);
     return new NextResponse(object.stream as unknown as BodyInit, {
       headers: {
         'Content-Type': asset.mimeType,

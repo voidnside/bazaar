@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAssetForRead } from '@/modules/media/service';
-import { storage } from '@/modules/media/storage';
+import { getStorage } from '@/modules/media/storage';
 import { NotFoundError } from '@/modules/catalog/errors';
 
 /**
@@ -19,7 +19,7 @@ export async function GET(
       return NextResponse.json({ error: 'Not found' }, { status: 404 });
     }
 
-    const object = await storage.read(asset.storageKey);
+    const object = await getStorage().read(asset.storageKey);
     return new NextResponse(object.stream as unknown as BodyInit, {
       headers: {
         'Content-Type': object.mimeType,

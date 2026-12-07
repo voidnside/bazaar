@@ -3,6 +3,7 @@ import { mkdir, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { Readable } from 'node:stream';
+import { S3StorageAdapter, s3ConfigFromEnv } from './s3-storage';
 
 /**
  * Storage port (ADR 0018): domain code depends on this interface only;
@@ -48,6 +49,26 @@ function extensionFor(name: string, mimeType: string): string {
   return 'bin';
 }
 
+/** Shared key layout: `{visibility}/{storeId}/{uuid}.{ext}`. */
+export function buildStorageKey(
+  storeId: string,
+  visibility: Visibility,
+  name: string,
+  mimeType: string,
+): string {
+  return `${visibility}/${storeId}/${randomUUID()}.${extensionFor(name, mimeType)}`;
+}
+
+/** Shared upload validation for every adapter. */
+export function assertValidFile(visibility: Visibility, file: StoredFile): void {
+  if (!SAFE_MIME.test(file.type)) {
+    throw new Error('Unsupported file type');
+  }
+  if (visibility === 'public' && !file.type.startsWith(IMAGE_MIME_PREFIX)) {
+    throw new Error('Public assets must be images');
+  }
+}
+
 export class LocalDiskStorage implements StorageAdapter {
   readonly baseDir: string;
 
@@ -70,14 +91,9 @@ export class LocalDiskStorage implements StorageAdapter {
     visibility: Visibility,
     file: StoredFile,
   ): Promise<StoredObject> {
-    if (!SAFE_MIME.test(file.type)) {
-      throw new Error('Unsupported file type');
-    }
-    if (visibility === 'public' && !file.type.startsWith(IMAGE_MIME_PREFIX)) {
-      throw new Error('Public assets must be images');
-    }
+    assertValidFile(visibility, file);
 
-    const key = `${visibility}/${storeId}/${randomUUID()}.${extensionFor(file.name, file.type)}`;
+    const key = buildStorageKey(storeId, visibility, file.name, file.type);
     const target = this.resolve(key);
     await mkdir(path.dirname(target), { recursive: true });
     const buffer = Buffer.from(await file.arrayBuffer());
@@ -116,4 +132,16 @@ export class LocalDiskStorage implements StorageAdapter {
   }
 }
 
-export const storage: StorageAdapter = new LocalDiskStorage();
+/**
+ * Adapter selection: S3-compatible (R2/MinIO/AWS) when S3_* env vars are
+ * present, otherwise the local-disk default for development.
+ */
+let cached: StorageAdapter | null = null;
+
+export function getStorage(): StorageAdapter {
+  if (!cached) {
+    const s3 = s3ConfigFromEnv();
+    cached = s3 ? new S3StorageAdapter(s3) : new LocalDiskStorage();
+  }
+  return cached;
+}

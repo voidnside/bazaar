@@ -11,7 +11,7 @@ import type { MembershipContext } from '@/modules/merchant-accounts/service';
 import { requireStore } from '@/modules/stores/service';
 import { NotFoundError, ValidationError } from '@/modules/catalog/errors';
 import { getProduct } from '@/modules/catalog/product-service';
-import { storage, type StoredFile } from './storage';
+import { getStorage, type StoredFile } from './storage';
 
 /** Size caps for the local-disk dev adapter. */
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
@@ -37,7 +37,7 @@ async function saveAsset(
   }
 
   const visibility = kind === 'image' ? 'public' : 'private';
-  const stored = await storage.put(storeId, visibility, file);
+  const stored = await getStorage().put(storeId, visibility, file);
 
   const [asset] = await db
     .insert(mediaAsset)

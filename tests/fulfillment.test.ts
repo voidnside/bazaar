@@ -28,7 +28,7 @@ import {
 } from '@/modules/catalog/product-service';
 import { createProductType } from '@/modules/catalog/type-service';
 import { updateVariant } from '@/modules/catalog/variant-service';
-import { storage } from '@/modules/media/storage';
+import { getStorage } from '@/modules/media/storage';
 import { requireMembership } from '@/modules/merchant-accounts/service';
 import { makeAccount, makeStore, makeUser } from './fixtures';
 
@@ -78,7 +78,7 @@ async function makeSellable(
 }
 
 async function attachFile(ctx: Awaited<ReturnType<typeof requireMembership>>, storeId: string, variantId: string) {
-  const stored = await storage.put(storeId, 'private', {
+  const stored = await getStorage().put(storeId, 'private', {
     name: 'release.zip',
     type: 'application/zip',
     size: 4,

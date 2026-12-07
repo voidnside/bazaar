@@ -210,8 +210,8 @@ describe('order state transitions', () => {
     const { store, variant: v } = await setup({ physical: false });
 
     // Give the variant a private digital file.
-    const { storage } = await import('@/modules/media/storage');
-    const stored = await storage.put(store.id, 'private', {
+    const { getStorage } = await import('@/modules/media/storage');
+    const stored = await getStorage().put(store.id, 'private', {
       name: 'album.zip',
       type: 'application/zip',
       size: 4,

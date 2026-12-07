@@ -18,7 +18,12 @@ path. Known production gaps are listed at the bottom.
 | `RESEND_API_KEY` | Switches email transport to Resend | unset (dev inbox) |
 | `EMAIL_FROM` | From-address when using Resend | `orders@example.com` |
 | `ORDER_EXPIRY_MINUTES` | Pending-order lifetime before stock release | `30` |
-| `ECOM_UPLOAD_DIR` | Media/digital-file directory | `.data/uploads` |
+| `ECOM_UPLOAD_DIR` | Media/digital-file directory (local adapter) | `.data/uploads` |
+| `S3_ENDPOINT` | S3-compatible endpoint (R2/MinIO/AWS); presence switches the storage adapter | unset (local disk) |
+| `S3_BUCKET` | Bucket name | unset |
+| `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | Bucket credentials | unset |
+| `S3_REGION` | Region (`auto` for R2) | `auto` |
+| `S3_FORCE_PATH_STYLE` | `true` for MinIO-style path addressing | `false` |
 
 ## Local development
 
@@ -82,7 +87,8 @@ dev transport is active.
    `BETTER_AUTH_URL=https://<domain>`, plus provider keys.
 3. Deploy; the build command is `pnpm build`, start is `pnpm start`
    (Vercel's Next.js integration handles both).
-4. Media uploads: see production gaps below before enabling uploads.
+4. Media uploads: set the `S3_*` variables above so the S3 adapter is
+   selected (see production gap 1 for the real-credential verification step).
 
 ## Backups (ADR 0001 mitigation)
 
@@ -109,10 +115,13 @@ future bucket separately.
 
 ## Known production gaps (before real traffic)
 
-1. **Storage adapter**: only the local-disk implementation exists. Vercel's
-   filesystem is ephemeral — product images and digital files need the S3/R2
-   adapter behind the same port (`src/modules/media/storage.ts`) before
-   deployment. This is the ADR 0018 target and is not yet written.
+1. **Storage adapter verification**: the S3-compatible adapter
+   (`src/modules/media/s3-storage.ts`) is implemented and unit-tested against
+   an in-process S3 stub, and the `S3_*` env vars switch adapters at runtime.
+   What remains is a live verification pass against a real R2 bucket (create
+   the bucket, set the vars, upload/download through the app) — credentials
+   required. Until then the local-disk adapter is the default, which does not
+   survive Vercel's ephemeral filesystem.
 2. **Rate limiter is in-process** (`src/lib/rate-limit.ts`): correct for a
    single instance, ineffective across a serverless/many-instance deployment.
    Move to a shared store (Redis/Upstash) when scaling out.
