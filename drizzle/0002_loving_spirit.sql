@@ -1,0 +1,1 @@
+ALTER TABLE "variant" ADD COLUMN "source" text DEFAULT 'generated' NOT NULL;
