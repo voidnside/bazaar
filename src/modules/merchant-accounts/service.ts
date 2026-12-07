@@ -70,3 +70,17 @@ export async function listMerchantAccounts(userId: string) {
 
   return rows;
 }
+
+/** Rename the merchant account behind a verified membership (ADR 0002). */
+export async function renameAccount(
+  ctx: MembershipContext,
+  name: string,
+): Promise<typeof merchantAccount.$inferSelect> {
+  const [updated] = await db
+    .update(merchantAccount)
+    .set({ name: name.trim(), updatedAt: new Date() })
+    .where(eq(merchantAccount.id, ctx.accountId))
+    .returning();
+  if (!updated) throw new NotFoundError('Merchant account not found');
+  return updated;
+}

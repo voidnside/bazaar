@@ -58,6 +58,12 @@ export default async function DashboardLayout({
               >
                 Payments
               </Link>
+              <Link
+                href="/dashboard/settings"
+                className="text-gray-700 hover:text-black"
+              >
+                Settings
+              </Link>
             </nav>
             {session && (
               <span className="text-gray-600">{session.user.email}</span>

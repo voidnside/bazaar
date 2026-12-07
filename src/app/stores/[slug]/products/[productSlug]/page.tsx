@@ -70,7 +70,7 @@ export default async function ProductPage({
                 className="w-full rounded-md object-cover"
               />
             ) : (
-              <div className="flex h-64 w-full items-center justify-center rounded-md bg-gray-100 text-gray-400">
+              <div className="flex h-64 w-full items-center justify-center rounded-md bg-gray-100 text-gray-600">
                 No image
               </div>
             )}
@@ -134,7 +134,7 @@ export default async function ProductPage({
                             className={
                               stock.available
                                 ? 'text-green-700'
-                                : 'text-gray-400'
+                                : 'text-gray-500'
                             }
                           >
                             {stock.text}

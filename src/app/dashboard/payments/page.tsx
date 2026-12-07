@@ -40,7 +40,7 @@ export default async function PaymentsPage() {
             <p className="font-mono text-sm text-gray-500">
               {connection.providerAccountId}
             </p>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-500">
               Provider: {connection.provider}
               {connection.provider === 'dev'
                 ? ' (simulated Express account — set STRIPE_SECRET_KEY for real onboarding)'

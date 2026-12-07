@@ -88,7 +88,7 @@ export function CheckoutForm({
 
           <div className="flex flex-col gap-1">
             <label htmlFor="shippingLine2" className="text-sm">
-              Apartment, suite, etc. <span className="text-gray-400">(optional)</span>
+              Apartment, suite, etc. <span className="text-gray-500">(optional)</span>
             </label>
             <input
               id="shippingLine2"

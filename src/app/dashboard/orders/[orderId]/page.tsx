@@ -79,7 +79,7 @@ export default async function OrderDetailPage({
                     {line.variantLabel} · {line.sku} × {line.quantity} ·{' '}
                     {formatPrice(line.unitPriceAmount * line.quantity, orderRow.currency)}
                   </p>
-                  <p className="mt-1 text-xs text-gray-400">
+                  <p className="mt-1 text-xs text-gray-500">
                     {line.fulfillmentMode === 'digital'
                       ? `Digital: ${line.fulfillmentState}`
                       : `Physical: ${line.fulfillmentState}`}
@@ -119,7 +119,7 @@ export default async function OrderDetailPage({
           <span>{formatPrice(orderRow.totalAmount, orderRow.currency)}</span>
         </div>
         {payment && (
-          <p className="mt-3 text-xs text-gray-400">
+          <p className="mt-3 text-xs text-gray-500">
             Payment {payment.provider} · session {payment.checkoutSessionId ?? '—'} ·{' '}
             {payment.status}
           </p>

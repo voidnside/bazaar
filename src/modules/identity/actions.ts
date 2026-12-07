@@ -7,8 +7,14 @@ import { checkRateLimit } from '@/lib/rate-limit';
 import { auth } from './auth';
 
 export type AuthFormState = {
-  errors?: { name?: string[]; email?: string[]; password?: string[] };
+  errors?: {
+    name?: string[];
+    email?: string[];
+    password?: string[];
+    currentPassword?: string[];
+  };
   message?: string;
+  success?: boolean;
 } | null;
 
 const signupSchema = z.object({
@@ -221,4 +227,63 @@ export async function resendVerificationAction(
   });
 
   return { message: 'Verification email sent again.' };
+}
+
+// --- Change password while signed in (ADR 0020) -----------------------------
+
+export async function changePasswordAction(
+  _prev: AuthFormState,
+  formData: FormData,
+): Promise<AuthFormState> {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) redirect('/login');
+
+  const ip = await requestIdentity();
+  const limited = checkRateLimit('change-password', `${ip}:${session.user.id}`, {
+    limit: 5,
+    windowMs: 60_000,
+  });
+  if (!limited.allowed) {
+    return { message: 'Too many attempts. Please wait a minute and try again.' };
+  }
+
+  const parsed = z
+    .object({
+      currentPassword: z.string().min(1, 'Enter your current password'),
+      password: z
+        .string()
+        .min(8, 'Password must be at least 8 characters')
+        .max(128),
+    })
+    .safeParse({
+      currentPassword: formData.get('currentPassword'),
+      password: formData.get('password'),
+    });
+  if (!parsed.success) {
+    return { errors: parsed.error.flatten().fieldErrors };
+  }
+
+  try {
+    await auth.api.changePassword({
+      body: {
+        currentPassword: parsed.data.currentPassword,
+        newPassword: parsed.data.password,
+        revokeOtherSessions: true,
+      },
+      headers: await headers(),
+    });
+  } catch (error) {
+    const detail = messageFromError(error);
+    return {
+      errors: {
+        currentPassword: [
+          /current/i.test(detail)
+            ? 'Current password is incorrect.'
+            : detail,
+        ],
+      },
+    };
+  }
+
+  return { success: true, message: 'Password updated.' };
 }

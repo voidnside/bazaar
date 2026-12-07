@@ -124,7 +124,7 @@ export default async function OrderStatusPage({
                   <p className="text-gray-500">
                     {line.variantLabel} · {line.sku} × {line.quantity}
                   </p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-gray-500">
                     {line.fulfillmentMode === 'digital'
                       ? isPaid
                         ? 'Digital delivery unlocked'

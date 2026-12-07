@@ -120,7 +120,7 @@ export function CreateAttributeForm({ typeId }: { typeId: string }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="attr-unit" className="text-sm font-medium">
-          Unit <span className="text-gray-400">(numbers only, optional)</span>
+          Unit <span className="text-gray-500">(numbers only, optional)</span>
         </label>
         <input
           id="attr-unit"
@@ -133,7 +133,7 @@ export function CreateAttributeForm({ typeId }: { typeId: string }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="attr-options" className="text-sm font-medium">
-          Options <span className="text-gray-400">(one per line, selects only)</span>
+          Options <span className="text-gray-500">(one per line, selects only)</span>
         </label>
         <textarea
           id="attr-options"
@@ -198,7 +198,7 @@ export function AttributeRowForm({
         <div className="flex flex-wrap items-end gap-3">
           <div className="flex flex-col gap-1">
             <label className="text-xs text-gray-500">
-              Label <span className="text-gray-400">(key: {attribute.key})</span>
+              Label <span className="text-gray-500">(key: {attribute.key})</span>
             </label>
             <input
               name="label"
@@ -301,9 +301,9 @@ function OptionManager({
             key={option.id}
             className="flex items-center justify-between text-sm"
           >
-            <span className={option.archived ? 'text-gray-400 line-through' : ''}>
+            <span className={option.archived ? 'text-gray-500 line-through' : ''}>
               {option.label}
-              <span className="ml-2 text-xs text-gray-400">{option.value}</span>
+              <span className="ml-2 text-xs text-gray-500">{option.value}</span>
             </span>
             <form action={archiveOptionAction}>
               <input type="hidden" name="optionId" value={option.id} />

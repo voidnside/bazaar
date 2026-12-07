@@ -199,7 +199,7 @@ export function CreateProductForm({
 
       <div className="flex flex-col gap-1">
         <label htmlFor="product-category" className="text-sm font-medium">
-          Category <span className="text-gray-400">(optional)</span>
+          Category <span className="text-gray-500">(optional)</span>
         </label>
         <select
           id="product-category"
@@ -250,7 +250,7 @@ export function CreateProductForm({
 
       <div className="flex flex-col gap-1">
         <label htmlFor="product-description" className="text-sm font-medium">
-          Description <span className="text-gray-400">(optional)</span>
+          Description <span className="text-gray-500">(optional)</span>
         </label>
         <textarea
           id="product-description"
@@ -540,7 +540,7 @@ export function AxesEditor({
           </div>
           <div className="flex flex-1 flex-col gap-1">
             <label className="text-xs text-gray-500">
-              Values <span className="text-gray-400">(comma separated)</span>
+              Values <span className="text-gray-500">(comma separated)</span>
             </label>
             <input
               type="text"

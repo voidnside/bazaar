@@ -318,7 +318,7 @@ export function StoreSettingsForm({
 
       <p className="text-xs text-gray-500">
         Storefront URL: /stores/{store.slug}
-        <span className="text-gray-400"> (storefront ships in Phase 3)</span>
+        <span className="text-gray-500"> (storefront ships in Phase 3)</span>
       </p>
     </form>
   );

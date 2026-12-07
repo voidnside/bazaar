@@ -42,7 +42,7 @@ export default async function DevPayPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center px-6 py-10">
       <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-        <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+        <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
           Dev payment simulator
         </p>
         <h1 className="mt-1 text-xl font-semibold">Checkout</h1>

@@ -20,7 +20,7 @@ export function ProductCard({
             className="h-40 w-full object-cover"
           />
         ) : (
-          <div className="flex h-40 w-full items-center justify-center bg-gray-100 text-sm text-gray-400">
+          <div className="flex h-40 w-full items-center justify-center bg-gray-100 text-sm text-gray-600">
             No image
           </div>
         )}

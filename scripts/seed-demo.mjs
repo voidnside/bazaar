@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
+import { deflateSync } from 'node:zlib';
 import pg from 'pg';
 
 /**
@@ -167,6 +168,79 @@ async function createVariant(
   return variantId;
 }
 
+// --- Minimal PNG generation (no image dependencies) ---------------------------
+
+function crc32(buf) {
+  let table = crc32.table;
+  if (!table) {
+    table = crc32.table = [];
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      table[n] = c >>> 0;
+    }
+  }
+  let crc = 0xffffffff;
+  for (const byte of buf) crc = table[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function pngChunk(type, data) {
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(data.length);
+  const typeBuf = Buffer.from(type, 'ascii');
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(Buffer.concat([typeBuf, data])));
+  return Buffer.concat([length, typeBuf, data, crc]);
+}
+
+/** Two-tone diagonal pattern so product images are visibly distinct. */
+function makePng(width, height, [r, g, b]) {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8; // bit depth
+  ihdr[9] = 2; // color type: RGB
+
+  const raw = Buffer.alloc(height * (1 + width * 3));
+  for (let y = 0; y < height; y++) {
+    const rowStart = y * (1 + width * 3);
+    raw[rowStart] = 0; // filter: none
+    for (let x = 0; x < width; x++) {
+      const i = rowStart + 1 + x * 3;
+      const light = ((x + y) >> 4) % 2 === 0;
+      raw[i] = light ? r : Math.min(255, r + 45);
+      raw[i + 1] = light ? g : Math.min(255, g + 45);
+      raw[i + 2] = light ? b : Math.min(255, b + 45);
+    }
+  }
+
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    pngChunk('IHDR', ihdr),
+    pngChunk('IDAT', deflateSync(raw)),
+    pngChunk('IEND', Buffer.alloc(0)),
+  ]);
+}
+
+async function attachImage(storeId, productId, png, position = 0) {
+  const assetId = id();
+  const key = `public/${storeId}/${assetId}.png`;
+  const absolute = path.join(UPLOAD_DIR, key);
+  mkdirSync(path.dirname(absolute), { recursive: true });
+  if (!existsSync(absolute)) writeFileSync(absolute, png);
+
+  await client.query(
+    `INSERT INTO media_asset (id, store_id, kind, storage_key, mime_type, byte_size, original_name)
+     VALUES ($1, $2, 'image', $3, 'image/png', $4, 'product.png')`,
+    [assetId, storeId, key, png.byteLength],
+  );
+  await client.query(
+    'INSERT INTO product_image (id, product_id, asset_id, position) VALUES ($1, $2, $3, $4)',
+    [id(), productId, assetId, position],
+  );
+}
+
 // --- 3. Scenarios --------------------------------------------------------------
 
 async function seedApparel(accountId) {
@@ -196,6 +270,7 @@ async function seedApparel(accountId) {
     description: 'A soft everyday t-shirt with per-variant stock.',
     values: { [material]: 'cotton', care: 'Machine wash cold' },
   });
+  await attachImage(storeId, productId, makePng(320, 320, [214, 69, 69]));
 
   await client.query(
     `INSERT INTO variant_axis (id, product_id, name, "values", position)
@@ -280,6 +355,7 @@ async function seedSpecialty(accountId) {
       price: bean.price,
       stock: 8,
     });
+    await attachImage(storeId, productId, makePng(320, 320, [140, 90, 50]));
   }
 
   console.log(
@@ -315,6 +391,7 @@ async function seedDigital(accountId) {
     price: 999,
     mode: 'digital',
   });
+  await attachImage(storeId, productId, makePng(320, 320, [124, 58, 237]));
 
   // Private file on disk + metadata rows (same layout as LocalDiskStorage).
   const assetId = id();

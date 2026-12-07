@@ -61,7 +61,7 @@ export default async function DevInboxPage() {
           >
             <div className="flex items-center justify-between gap-3 text-sm">
               <span className="font-medium">{mail.subject}</span>
-              <span className="text-xs text-gray-400">
+              <span className="text-xs text-gray-500">
                 {mail.recipient} · {new Date(mail.createdAt).toLocaleString()}
               </span>
             </div>

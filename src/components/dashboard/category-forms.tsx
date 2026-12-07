@@ -61,7 +61,7 @@ export function CreateCategoryForm({ categories }: { categories: Category[] }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="cat-parent" className="text-sm font-medium">
-          Parent <span className="text-gray-400">(optional)</span>
+          Parent <span className="text-gray-500">(optional)</span>
         </label>
         <select
           id="cat-parent"
@@ -136,7 +136,7 @@ export function CategoryRow({
           </button>
         </form>
 
-        <span className="text-xs text-gray-400">/{category.slug}</span>
+        <span className="text-xs text-gray-500">/{category.slug}</span>
 
         <form action={deleteAction} className="ml-auto">
           <input type="hidden" name="categoryId" value={category.id} />
