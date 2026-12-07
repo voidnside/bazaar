@@ -14,7 +14,8 @@
     "db:dev": "node scripts/dev-db.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node scripts/migrate.mjs",
-    "bench:filters": "node scripts/benchmark-filters.mjs"
+    "bench:filters": "node scripts/benchmark-filters.mjs",
+    "seed": "node scripts/seed-demo.mjs"
   },
   "dependencies": {
     "better-auth": "^1.7.29",
@@ -42,5 +43,6 @@
     "typescript": "^5",
     "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.26.0",
+  "pnpm": {}
 }

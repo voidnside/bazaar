@@ -29,6 +29,7 @@ async function writeCartToken(storeId: string, token: string): Promise<void> {
   cookieStore.set(cartCookieName(storeId), token, {
     httpOnly: true,
     sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
     path: '/',
     maxAge: CART_MAX_AGE,
   });

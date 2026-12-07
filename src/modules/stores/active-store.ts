@@ -17,6 +17,7 @@ export async function setActiveStoreId(storeId: string | null): Promise<void> {
     cookieStore.set(COOKIE, storeId, {
       httpOnly: true,
       sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
       path: '/',
       maxAge: 60 * 60 * 24 * 30,
     });

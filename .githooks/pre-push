@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Local pre-push checks (fast subset of CI).
+# Enable with: git config core.hooksPath .githooks
+set -euo pipefail
+
+echo "[pre-push] lint..."
+pnpm lint
+
+echo "[pre-push] typecheck..."
+pnpm typecheck
+
+echo "[pre-push] unit & integration tests..."
+pnpm test
+
+echo "[pre-push] all checks passed."

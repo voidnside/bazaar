@@ -22,6 +22,7 @@ export async function setActiveAccountId(accountId: string | null): Promise<void
     cookieStore.set(COOKIE, accountId, {
       httpOnly: true,
       sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
       path: '/',
       maxAge: 60 * 60 * 24 * 30,
     });

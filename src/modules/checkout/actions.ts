@@ -1,8 +1,9 @@
 'use server';
 
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { checkRateLimit } from '@/lib/rate-limit';
 import {
   InsufficientStockError,
   PaymentNotConnectedError,
@@ -36,6 +37,23 @@ export async function checkoutAction(
 
   const storeRow = await getStoreBySlug(storeSlug.data);
   if (!storeRow) return { message: 'Store not found' };
+
+  // Pending orders decrement stock, so throttle checkout per client: a spam
+  // run must not be able to lock a catalog's inventory.
+  const headerStore = await headers();
+  const ip =
+    headerStore.get('x-forwarded-for')?.split(',')[0]?.trim() ??
+    headerStore.get('x-real-ip') ??
+    'unknown';
+  const limited = checkRateLimit('checkout', ip, {
+    limit: 10,
+    windowMs: 60_000,
+  });
+  if (!limited.allowed) {
+    return {
+      message: 'Too many checkout attempts. Please wait a minute and try again.',
+    };
+  }
 
   const buyerEmail = z
     .string()

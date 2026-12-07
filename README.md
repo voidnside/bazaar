@@ -58,6 +58,8 @@ on port 3200 with the dev payment provider.
 - [Checkout flow](docs/checkout-flow.md) — cart, order, payment, refund, and
   fulfillment state transitions
 - [MVP plan](docs/MVP.md) — proposed delivery phases and acceptance criteria
+- [Operations](docs/OPERATIONS.md) — runbook: env vars, testing, migrations,
+  provider switching, deployment, backups, known production gaps
 - [Decision log](docs/DECISIONS.md) — index of confirmed decisions, proposals,
   and post-launch revisits
 - [Decisions](docs/decisions/) — full ADRs, one file per confirmed decision
