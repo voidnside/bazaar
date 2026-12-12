@@ -10,8 +10,8 @@ inventory, checkout, and orders.
 
 ## Status
 
-**All five MVP phases implemented.** 106 unit/integration tests plus a
-7-scenario Playwright suite pass across tenancy, catalog, publication, media,
+**All five MVP phases implemented.** 112 unit/integration tests plus a
+9-scenario Playwright suite pass across tenancy, catalog, publication, media,
 storefront, cart, checkout, webhooks, fulfillment, entitlements, and auth
 hardening.
 
@@ -26,11 +26,18 @@ hardening.
 
 Deferred items remain listed in [docs/MVP.md](docs/MVP.md).
 
+**Not deployed — there is no hosted demo.** Everything runs locally
+(`pnpm db:dev` + `pnpm dev`); the seeded merchants, products and orders are
+**development-only sample data**. Payments are **simulated by default** —
+the dev provider completes checkout without moving money. Real Stripe
+charges require `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET`, which are
+intentionally unset here.
+
 ## Testing
 
 ```bash
 pnpm db:dev        # embedded PostgreSQL (dev on :5433, vitest uses :5434)
-pnpm test          # 106 vitest unit/integration tests
+pnpm test          # 112 vitest unit/integration tests
 pnpm build         # required once before E2E
 pnpm test:e2e      # Playwright: auth, catalog/storefront/checkout, fulfillment
 pnpm bench:filters # P-03 JSONB benchmark at 10k products
