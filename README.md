@@ -38,12 +38,15 @@ intentionally unset here.
 **Storefront with merchant-defined attribute filters**
 
 ![Coffee storefront with origin, roast and altitude filters beside three products](docs/screenshots/01-storefront.jpeg)
+
 **Cart — prices and availability revalidated before checkout**
 
 ![Cart page showing Yirgacheffe with variant SKU, subtotal and checkout button](docs/screenshots/02-cart.jpeg)
+
 **Checkout — email, shipping address and order summary**
 
 ![Checkout form with email and shipping fields above the order summary](docs/screenshots/03-checkout.jpeg)
+
 **Merchant dashboard — multiple stores under one account**
 
 ![Dashboard listing three stores with Make active buttons and a quick-create form](docs/screenshots/04-dashboard.jpeg)
