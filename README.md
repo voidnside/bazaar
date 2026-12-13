@@ -1,7 +1,7 @@
 # Bazaar
 
-A hosted, multi-merchant ecommerce platform where each merchant can manage
-multiple stores and define the catalog that fits each one.
+A multi-merchant ecommerce platform where each merchant can manage multiple
+stores and define the catalog that fits each one.
 
 The project is intended to support catalog-driven physical and digital goods.
 Its central product challenge is letting merchants customize product types and
@@ -25,6 +25,25 @@ hardening.
   email via the dev inbox (`sent_email` table; set `RESEND_API_KEY` for Resend)
 
 Deferred items remain listed in [docs/MVP.md](docs/MVP.md).
+
+## Highlights
+
+- **Merchant-defined catalog without breaking commerce** — product types
+  declare typed attribute schemas, validated with Zod at every boundary and
+  stored as indexed JSONB; pricing, variants, inventory, checkout and orders
+  keep working. A benchmark at 10k products backs the filter design.
+- **Tenancy enforced in the query layer** — with cross-tenant isolation tests,
+  not just a `where` clause someone can forget.
+- **Checkout is server-side** — prices and availability are revalidated before
+  an order exists; webhooks are signed and idempotent; the payment provider
+  sits behind a port that runs a dev simulator and flips to real Stripe when
+  `STRIPE_SECRET_KEY` is set.
+- **Two fulfillment paths** — physical goods and entitlement-gated digital
+  downloads, with refunds that automatically restock.
+- **Five MVP phases shipped end to end** — tenancy and auth hardening, the
+  configurable catalog, storefront and cart, checkout/orders/webhooks, then
+  fulfillment, entitlements and refunds; each phase has its own acceptance
+  criteria in [docs/MVP.md](docs/MVP.md).
 
 **Not deployed — there is no hosted demo.** Everything runs locally
 (`pnpm db:dev` + `pnpm dev`); the seeded merchants, products and orders are
@@ -91,9 +110,8 @@ on port 3200 with the dev payment provider.
 - [Research](docs/research/prior-art.md) — Stripe charge models and catalog
   prior art
 
-## Initial technical direction
+## Stack
 
-The leading stack proposal is Next.js App Router, TypeScript, PostgreSQL,
-Drizzle, and Zod. This aligns with the existing Bookwise project’s stack and
-with Stockroom’s use of Next.js, TypeScript, and PostgreSQL. The stack remains
-provisional until implementation planning.
+Next.js (App Router) · TypeScript · PostgreSQL · Drizzle ORM · Zod · Better
+Auth · Stripe · Tailwind CSS · Vitest · Playwright — see
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit together.
