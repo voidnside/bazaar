@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ecom",
+  title: "Bazaar",
   description:
     "A hosted, multi-merchant ecommerce platform with configurable catalogs.",
 };

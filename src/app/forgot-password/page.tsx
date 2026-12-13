@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ForgotPasswordForm } from '@/components/auth/flow-forms';
 import { getEmailProvider } from '@/modules/email/provider';
 
-export const metadata: Metadata = { title: 'Forgot password · Ecom' };
+export const metadata: Metadata = { title: 'Forgot password · Bazaar' };
 export const instant = false;
 
 export default async function ForgotPasswordPage({

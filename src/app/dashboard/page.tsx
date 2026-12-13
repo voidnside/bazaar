@@ -20,7 +20,7 @@ export default async function DashboardPage() {
   if (accounts.length === 0) {
     return (
       <section className="flex flex-col gap-4">
-        <h1 className="text-xl font-semibold">Welcome to Ecom</h1>
+        <h1 className="text-xl font-semibold">Welcome to Bazaar</h1>
         <p className="text-gray-600">
           Create your merchant account to start building stores.
         </p>

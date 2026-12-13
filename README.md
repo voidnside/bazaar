@@ -1,4 +1,4 @@
-# Ecom
+# Bazaar
 
 A hosted, multi-merchant ecommerce platform where each merchant can manage
 multiple stores and define the catalog that fits each one.

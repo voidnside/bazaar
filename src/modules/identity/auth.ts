@@ -28,7 +28,7 @@ export const auth = betterAuth({
       // Fire-and-forget: never await email on the auth path (timing).
       void sendEmailSafe({
         to: target.email,
-        subject: 'Reset your Ecom password',
+        subject: 'Reset your Bazaar password',
         text: `Reset your password by opening this link (valid for 1 hour):\n\n${url}\n\nIf you did not request this, ignore this email.`,
       });
     },
@@ -37,7 +37,7 @@ export const auth = betterAuth({
     sendVerificationEmail: async ({ user: target, url }) => {
       void sendEmailSafe({
         to: target.email,
-        subject: 'Verify your Ecom email',
+        subject: 'Verify your Bazaar email',
         text: `Confirm your email address by opening this link:\n\n${url}\n\nIf you did not create an account, ignore this email.`,
       });
     },

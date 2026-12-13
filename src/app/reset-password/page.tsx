@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ResetPasswordForm } from '@/components/auth/flow-forms';
 
-export const metadata: Metadata = { title: 'Set new password · Ecom' };
+export const metadata: Metadata = { title: 'Set new password · Bazaar' };
 export const instant = false;
 
 export default async function ResetPasswordPage({

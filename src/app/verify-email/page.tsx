@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ResendVerificationForm } from '@/components/auth/flow-forms';
 import { getEmailProvider } from '@/modules/email/provider';
 
-export const metadata: Metadata = { title: 'Verify email · Ecom' };
+export const metadata: Metadata = { title: 'Verify email · Bazaar' };
 export const instant = false;
 
 export default async function VerifyEmailPage({

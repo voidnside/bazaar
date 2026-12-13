@@ -5,7 +5,7 @@ import { sentEmail } from '@/db/schema';
 import { getEmailProvider } from '@/modules/email/provider';
 import { notFound } from 'next/navigation';
 
-export const metadata: Metadata = { title: 'Dev inbox · Ecom' };
+export const metadata: Metadata = { title: 'Dev inbox · Bazaar' };
 export const instant = false;
 
 /** Extracts URLs from an email body so they render as clickable links. */

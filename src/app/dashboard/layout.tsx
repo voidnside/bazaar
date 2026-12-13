@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { logout } from '@/modules/identity/actions';
 import { getSession } from '@/modules/identity/session';
 
-export const metadata: Metadata = { title: 'Dashboard · Ecom' };
+export const metadata: Metadata = { title: 'Dashboard · Bazaar' };
 
 // The dashboard reads the session cookie at request time; allow blocking.
 export const instant = false;
@@ -21,7 +21,7 @@ export default async function DashboardLayout({
       <header className="border-b border-gray-200 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
           <Link href="/dashboard" className="font-semibold">
-            Ecom
+            Bazaar
           </Link>
           <div className="flex items-center gap-4 text-sm">
             <nav className="flex items-center gap-4">

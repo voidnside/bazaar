@@ -6,7 +6,7 @@ proposed logical schema.
 
 ## System shape
 
-Ecom is planned as a **hosted multi-tenant SaaS** implemented initially as a
+Bazaar is planned as a **hosted multi-tenant SaaS** implemented initially as a
 modular monolith. One deployment serves many merchant accounts. Each merchant
 account can own multiple stores.
 

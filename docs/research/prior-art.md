@@ -41,9 +41,9 @@ fee for MVP keeps the platform out of funds flow entirely.
 
 ## Configurable catalog prior art
 
-| System | Approach | Takeaway for Ecom |
+| System | Approach | Takeaway for Bazaar |
 |---|---|---|
-| Shopify | Metafields/metaobjects with typed definitions; product "options" defined at type level, combinations generated | Type-level options are the mainstream pattern; Ecom deliberately chose product-level axes (ADR 0008) for structural variety within a type |
+| Shopify | Metafields/metaobjects with typed definitions; product "options" defined at type level, combinations generated | Type-level options are the mainstream pattern; Bazaar deliberately chose product-level axes (ADR 0008) for structural variety within a type |
 | Shopify | Option values are a closed set per product; out-of-stock combinations can be hidden | Supports ADR 0015's disable-instead-of-delete posture |
 | Medusa (modules) | Product attributes via module extension; variants carry prices/stock/SKU | Confirms the fixed-commerce-columns + flexible-attributes split |
 | BigCommerce custom fields | Typed product fields with storefront visibility and filtering flags | Confirms required/visible/filterable as the standard flag set (D-07) |

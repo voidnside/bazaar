@@ -5,7 +5,7 @@
 
 ## Context
 
-Ecom could be delivered as software merchants install themselves or as a hosted
+Bazaar could be delivered as software merchants install themselves or as a hosted
 service where a platform operator runs one deployment for many merchants. The
 platform operator is not the seller of record for every store.
 
